@@ -4,7 +4,9 @@ import { ArrowUp } from "lucide-react";
 
 export function BackToTop() {
   function handleClick() {
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
   }
 

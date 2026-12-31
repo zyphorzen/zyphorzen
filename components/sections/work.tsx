@@ -1,76 +1,155 @@
 import { ArrowUpRight } from "lucide-react";
-import { ProjectPreview } from "@/components/sections/project-preview";
 import { GitHubIcon } from "@/components/ui/icons";
 import { MaskReveal, Reveal } from "@/components/ui/reveal";
-import { SectionLabel } from "@/components/ui/typography";
-import {
-  featuredProjects,
-  openSourceProjects,
-  site,
-  type Project,
-} from "@/lib/data";
+import { featuredProjects, openSourceProjects, site } from "@/lib/data";
 
-function ProjectDetails({ project }: { project: Project }) {
+function NexCartSystemMap() {
   return (
-    <div className="lg:pb-3">
-      <div className="flex items-center justify-between gap-6 border-t border-ink/20 pt-4">
-        <span className="label text-accent">{project.index}</span>
-        <span className="label text-muted">{project.category}</span>
-      </div>
+    <figure className="bg-ink text-paper">
+      <figcaption className="flex items-center justify-between gap-4 border-b border-paper/15 px-5 py-3.5 sm:px-7">
+        <span className="label text-paper/55">System map</span>
+        <span className="label text-accent-bright">Active development</span>
+      </figcaption>
 
-      <h3 className="mt-5 font-serif text-[clamp(3.25rem,5.6vw,5.25rem)] leading-[0.9] tracking-[-0.025em] text-ink">
-        {project.name}
-        <span className="text-accent">.</span>
-      </h3>
-
-      <p className="mt-5 max-w-md text-[15px] leading-[1.75] text-muted">
-        {project.description}
-      </p>
-
-      {project.stack.length > 0 ? (
-        <div className="mt-6 border-t border-line pt-4">
-          <p className="label text-muted">Stack</p>
-          <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[13.5px] text-ink">
-            {project.stack.map((tech, index) => (
-              <li key={tech} className="flex items-center gap-4">
-                {index > 0 ? (
-                  <span aria-hidden="true" className="text-muted/50">
-                    /
-                  </span>
-                ) : null}
-                {tech}
-              </li>
-            ))}
-          </ul>
+      <div className="px-5 py-6 sm:px-7 sm:py-8">
+        <div className="grid grid-cols-2 divide-x divide-paper/15">
+          <div className="pr-4 sm:pr-6">
+            <p className="label text-paper/40">Client</p>
+            <p className="mt-2 text-[15px] font-medium">Storefront</p>
+            <p className="mt-0.5 text-[12.5px] text-paper/55">
+              React · TypeScript
+            </p>
+          </div>
+          <div className="pl-4 sm:pl-6">
+            <p className="label text-paper/40">Client</p>
+            <p className="mt-2 text-[15px] font-medium">Admin</p>
+            <p className="mt-0.5 text-[12.5px] text-paper/55">
+              React · TypeScript
+            </p>
+          </div>
         </div>
-      ) : null}
 
-      {project.link ? (
-        <a
-          href={project.link.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group/link mt-8 inline-flex items-center gap-2 border-b border-ink pb-1 text-sm font-medium text-ink transition-colors duration-200 hover:border-accent hover:text-accent"
-        >
-          {project.link.label}
-          <ArrowUpRight
-            aria-hidden="true"
-            className="h-4 w-4 transition-transform duration-300 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
-          />
-          <span className="sr-only">(opens in a new tab)</span>
-        </a>
-      ) : null}
+        <div aria-hidden="true" className="flex flex-col items-center py-2">
+          <span className="h-3.5 w-px bg-paper/25" />
+          <span className="label py-1 text-paper/40">REST · JSON</span>
+          <span className="h-3.5 w-px bg-paper/25" />
+        </div>
 
-      {project.note ? (
-        <p className="mt-8 flex items-start gap-2.5 text-xs leading-relaxed text-muted">
-          <span
-            aria-hidden="true"
-            className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-accent"
-          />
-          {project.note}
-        </p>
-      ) : null}
-    </div>
+        <div className="flex items-end justify-between gap-4 bg-accent px-4 py-4 sm:px-5">
+          <div>
+            <p className="label text-paper/70">API</p>
+            <p className="mt-1.5 font-serif text-[1.9rem] italic leading-none">
+              Drogon
+            </p>
+          </div>
+          <p className="text-right text-[12.5px] leading-relaxed text-paper/85">
+            C++23
+            <br />
+            REST API
+          </p>
+        </div>
+
+        <div aria-hidden="true" className="grid grid-cols-2">
+          <span className="mx-auto h-5 w-px bg-paper/25" />
+          <span className="mx-auto h-5 w-px bg-paper/25" />
+        </div>
+
+        <div className="grid grid-cols-2 divide-x divide-paper/15">
+          <div className="pr-4 sm:pr-6">
+            <p className="label text-paper/40">Primary store</p>
+            <p className="mt-2 text-[15px] font-medium">MySQL</p>
+          </div>
+          <div className="pl-4 sm:pl-6">
+            <p className="label text-paper/40">Cache</p>
+            <p className="mt-2 text-[15px] font-medium">Redis</p>
+          </div>
+        </div>
+      </div>
+    </figure>
+  );
+}
+
+function FeaturedProjects() {
+  const [nexcart, kinikawaka] = featuredProjects;
+
+  return (
+    <>
+      <article>
+        <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-t border-ink/25 pt-4">
+          <p className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+            <span className="label text-accent">{nexcart.index}</span>
+            <span className="label text-muted">{nexcart.category}</span>
+          </p>
+          {nexcart.link ? (
+            <a
+              href={nexcart.link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center gap-2 text-sm font-medium text-ink transition-colors duration-200 hover:text-accent"
+            >
+              <span className="link-underline">{nexcart.link.label}</span>
+              <ArrowUpRight
+                aria-hidden="true"
+                className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              />
+              <span className="sr-only">(opens in a new tab)</span>
+            </a>
+          ) : null}
+        </div>
+
+        <div className="mt-7 grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-10">
+          <div className="lg:col-span-5">
+            <h3 className="font-serif text-[clamp(3.5rem,6.2vw,5.5rem)] leading-[0.9] tracking-[-0.025em] text-ink">
+              {nexcart.name}
+              <span className="text-accent">.</span>
+            </h3>
+            <p className="mt-6 max-w-md text-[16px] leading-[1.7] text-muted">
+              {nexcart.description}
+            </p>
+            <div className="mt-7 border-t border-line pt-4">
+              <p className="label text-muted">Stack</p>
+              <p className="mt-2 max-w-md text-[13.5px] leading-[1.9] text-ink">
+                {nexcart.stack.join(" · ")}
+              </p>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7">
+            <NexCartSystemMap />
+          </div>
+        </div>
+      </article>
+
+      <article className="mt-20 border-t border-ink/25 pt-6 sm:mt-24">
+        <div className="grid gap-x-10 gap-y-6 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <p className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+              <span className="label text-accent">{kinikawaka.index}</span>
+              <span className="label text-muted">{kinikawaka.category}</span>
+            </p>
+            <h3 className="mt-5 font-serif text-[clamp(3rem,5.4vw,4.75rem)] leading-[0.9] tracking-[-0.025em] text-ink">
+              {kinikawaka.name}
+              <span className="text-accent">.</span>
+            </h3>
+          </div>
+
+          <div className="lg:col-span-6 lg:col-start-7">
+            <p className="max-w-lg text-[16px] leading-[1.7] text-muted">
+              {kinikawaka.description}
+            </p>
+            {kinikawaka.note ? (
+              <p className="mt-5 flex items-start gap-2.5 text-[13px] leading-relaxed text-muted">
+                <span
+                  aria-hidden="true"
+                  className="mt-[0.42rem] h-1 w-1 shrink-0 rounded-full bg-accent"
+                />
+                {kinikawaka.note}
+              </p>
+            ) : null}
+          </div>
+        </div>
+      </article>
+    </>
   );
 }
 
@@ -79,102 +158,55 @@ export function Work() {
     <section
       id="work"
       aria-labelledby="work-heading"
-      className="py-24 sm:py-28 lg:py-36"
+      className="pb-24 pt-20 sm:pt-24 lg:pb-32 lg:pt-28"
     >
       <div className="folio-container">
-        <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-10">
-          <div className="lg:col-span-7">
-            <Reveal>
-              <SectionLabel index="02">Selected work</SectionLabel>
-            </Reveal>
+        <div className="border-t border-ink/20 pt-5">
+          <Reveal>
+            <p className="label text-muted">Selected work</p>
+          </Reveal>
+
+          <div className="mt-6 grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
             <h2
               id="work-heading"
-              className="display mt-6 text-[clamp(3.1rem,7.2vw,6.5rem)] text-ink"
+              className="display text-[clamp(3.15rem,7vw,6.5rem)] text-ink lg:col-span-7"
             >
               <MaskReveal>Built to be</MaskReveal>
               <MaskReveal delay={0.08}>
-                <span className="italic">used.</span>
+                <span className="italic">used</span>
+                <span className="text-accent">.</span>
               </MaskReveal>
             </h2>
-          </div>
-          <div className="lg:col-span-5 lg:pb-2">
-            <Reveal delay={0.12}>
-              <p className="max-w-sm text-[15px] leading-[1.75] text-muted lg:ml-auto">
-                A cross-section of client work, open-source products, and
-                experiments — shown as typographic previews rather than
-                mocked-up screenshots.
+            <Reveal
+              delay={0.12}
+              className="lg:col-span-4 lg:col-start-9 lg:pb-2"
+            >
+              <p className="max-w-sm text-[15px] leading-[1.7] text-muted">
+                Client work and open-source projects — from an e-commerce
+                backend in C++ to small web tools and two games.
               </p>
             </Reveal>
           </div>
         </div>
 
-        {/* Featured work */}
-        <div className="mt-16 flex flex-col gap-24 sm:mt-20 lg:gap-32">
-          {featuredProjects.map((project, index) => {
-            const reversed = index % 2 === 1;
-            const preview = (
-              <ProjectPreview
-                project={project}
-                variant={reversed ? "accent" : "ink"}
-              />
-            );
-
-            return (
-              <article
-                key={project.id}
-                className="group grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-10"
-              >
-                <div
-                  className={
-                    reversed
-                      ? "lg:order-2 lg:col-span-4 lg:col-start-9"
-                      : "lg:col-span-5"
-                  }
-                >
-                  <ProjectDetails project={project} />
-                </div>
-
-                <div
-                  className={
-                    reversed
-                      ? "lg:order-1 lg:col-span-7 lg:col-start-1 lg:row-start-1"
-                      : "lg:col-span-7"
-                  }
-                >
-                  {project.link ? (
-                    <a
-                      href={project.link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`${project.name} — ${project.link.label} (opens in a new tab)`}
-                      className="block"
-                    >
-                      {preview}
-                    </a>
-                  ) : (
-                    preview
-                  )}
-                </div>
-              </article>
-            );
-          })}
+        <div className="mt-16 sm:mt-20">
+          <FeaturedProjects />
         </div>
 
-        {/* Open source index */}
-        <div className="mt-28 lg:mt-36">
+        <div className="mt-20 sm:mt-24 lg:mt-28">
           <Reveal>
-            <div className="flex flex-wrap items-end justify-between gap-5 border-b border-ink/25 pb-5">
-              <h3 className="font-serif text-[clamp(2rem,3.4vw,2.75rem)] leading-none tracking-[-0.02em] text-ink">
-                Open source &amp; experiments
+            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-ink/25 pb-4">
+              <h3 className="font-serif text-[clamp(1.9rem,3.2vw,2.6rem)] leading-none tracking-[-0.02em] text-ink">
+                Open source <span className="italic">&amp; experiments</span>
               </h3>
               <a
                 href={site.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 text-sm text-muted transition-colors duration-200 hover:text-ink"
+                className="group inline-flex items-center gap-2 text-sm font-medium text-ink transition-colors duration-200 hover:text-accent"
               >
                 <GitHubIcon className="h-4 w-4" />
-                All repositories
+                <span className="link-underline">All repositories</span>
                 <ArrowUpRight
                   aria-hidden="true"
                   className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
@@ -184,45 +216,45 @@ export function Work() {
             </div>
           </Reveal>
 
-          <div>
+          <ol>
             {openSourceProjects.map((project) => (
-              <Reveal key={project.id} y={12} duration={0.55} amount={0.1}>
+              <li key={project.id} className="border-b border-line">
                 <a
                   href={project.link?.href ?? site.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group grid gap-x-6 gap-y-3 border-b border-line px-3 py-7 transition-colors duration-300 hover:bg-ink hover:text-paper focus-visible:bg-ink focus-visible:text-paper sm:px-4 lg:grid-cols-12 lg:items-baseline"
+                  className="group -mx-3 grid gap-x-6 gap-y-2.5 px-3 py-6 transition-colors duration-300 hover:bg-paper-2/70 focus-visible:bg-paper-2/70 sm:-mx-4 sm:px-4 lg:grid-cols-12 lg:items-baseline lg:gap-y-0 lg:py-7"
                 >
-                  <span className="label text-muted transition-colors duration-300 group-hover:text-paper/50 group-focus-visible:text-paper/50 lg:col-span-1">
+                  <span className="label text-muted transition-colors duration-200 group-hover:text-accent group-focus-visible:text-accent lg:col-span-1">
                     {project.index}
                   </span>
 
                   <div className="lg:col-span-4">
-                    <h4 className="font-serif text-[2rem] leading-none tracking-[-0.02em] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1.5 group-focus-visible:translate-x-1.5 sm:text-[2.4rem]">
+                    <h4 className="font-serif text-[clamp(1.75rem,2.6vw,2.25rem)] leading-none tracking-[-0.02em] text-ink transition-colors duration-200 group-hover:text-accent group-focus-visible:text-accent">
                       {project.name}
                     </h4>
-                    <p className="label mt-2.5 text-muted transition-colors duration-300 group-hover:text-paper/55 group-focus-visible:text-paper/55">
+                    <p className="label mt-2.5 text-muted">
                       {project.category}
                     </p>
                   </div>
 
-                  <p className="text-[14.5px] leading-[1.65] text-muted transition-colors duration-300 group-hover:text-paper/75 group-focus-visible:text-paper/75 lg:col-span-5">
+                  <p className="max-w-xl text-[14px] leading-[1.7] text-muted lg:col-span-5">
                     {project.description}
                   </p>
 
-                  <div className="flex items-center justify-between gap-4 lg:col-span-2 lg:flex-col lg:items-end lg:gap-2">
-                    <span className="label text-muted transition-colors duration-300 group-hover:text-paper/55 group-focus-visible:text-paper/55 lg:text-right">
-                      {project.stack.join(" / ")}
+                  <div className="flex items-baseline justify-between gap-4 lg:col-span-2 lg:flex-col lg:items-end lg:gap-2">
+                    <span className="text-[12px] leading-relaxed text-muted lg:text-right">
+                      {project.stack.join(" · ")}
                     </span>
                     <ArrowUpRight
                       aria-hidden="true"
-                      className="h-5 w-5 text-muted transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent-bright group-focus-visible:text-accent-bright"
+                      className="h-4 w-4 shrink-0 text-muted transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent group-focus-visible:text-accent"
                     />
                   </div>
                 </a>
-              </Reveal>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </div>
     </section>

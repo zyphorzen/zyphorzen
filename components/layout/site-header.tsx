@@ -61,6 +61,12 @@ export function SiteHeader() {
       first?.focus({ preventScroll: true });
     });
 
+    const desktop = window.matchMedia("(min-width: 768px)");
+    const onViewportChange = (event: MediaQueryListEvent) => {
+      if (event.matches) setOpen(false);
+    };
+    desktop.addEventListener("change", onViewportChange);
+
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setOpen(false);
@@ -92,6 +98,7 @@ export function SiteHeader() {
     return () => {
       body.classList.remove("no-scroll");
       window.cancelAnimationFrame(raf);
+      desktop.removeEventListener("change", onViewportChange);
       document.removeEventListener("keydown", onKeyDown);
     };
   }, [open]);
@@ -100,24 +107,31 @@ export function SiteHeader() {
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 bg-paper transition-colors duration-300",
-          scrolled || open ? "border-b border-line" : "border-b border-transparent",
+          "fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300",
+          open
+            ? "border-paper/15 bg-ink text-paper"
+            : scrolled
+              ? "border-line bg-paper"
+              : "border-transparent bg-paper",
         )}
       >
-        <div className="folio-container flex h-16 items-center justify-between gap-6">
+        <div className="folio-container flex h-16 items-center justify-between gap-6 md:grid md:grid-cols-[1fr_auto_1fr]">
           <a
             href="#home"
             aria-label="Zyphorzen — back to top"
-            className="flex items-center gap-3"
+            className="flex items-center gap-3 justify-self-start"
             onClick={() => setOpen(false)}
           >
             <span
               aria-hidden="true"
-              className="flex h-7 w-7 items-center justify-center bg-ink font-serif text-[19px] italic leading-none text-paper"
+              className={cn(
+                "flex h-7 w-7 items-center justify-center font-serif text-[19px] italic leading-none transition-colors duration-300",
+                open ? "bg-paper text-ink" : "bg-ink text-paper",
+              )}
             >
               Z
             </span>
-            <span className="text-[12px] font-semibold uppercase tracking-[0.2em] text-ink">
+            <span className="text-[12px] font-semibold uppercase tracking-[0.18em]">
               Zyphorzen
             </span>
           </a>
@@ -151,22 +165,20 @@ export function SiteHeader() {
             })}
           </nav>
 
-          <div className="flex items-center gap-4">
-            <p className="hidden items-center gap-2 text-[11px] uppercase tracking-[0.14em] text-muted lg:flex">
-              <span
-                aria-hidden="true"
-                className="h-1.5 w-1.5 rounded-full bg-accent"
-              />
-              Open to work
-            </p>
+          <div className="flex items-center justify-self-end gap-4">
             <a
               href={site.github}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label="GitHub profile (opens in a new tab)"
-              className="hidden h-8 w-8 items-center justify-center rounded-[2px] border border-line text-ink transition-colors duration-200 hover:border-ink/40 md:flex"
+              className="group hidden items-center gap-2 text-[13px] text-muted transition-colors duration-200 hover:text-ink md:inline-flex"
             >
               <GitHubIcon className="h-4 w-4" />
+              GitHub
+              <ArrowUpRight
+                aria-hidden="true"
+                className="h-3 w-3 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              />
+              <span className="sr-only">(opens in a new tab)</span>
             </a>
             <button
               ref={toggleRef}
@@ -175,7 +187,12 @@ export function SiteHeader() {
               aria-expanded={open}
               aria-controls="mobile-menu"
               aria-label={open ? "Close menu" : "Open menu"}
-              className="flex h-9 w-9 items-center justify-center rounded-[2px] border border-line text-ink transition-colors duration-200 hover:border-ink/40 md:hidden"
+              className={cn(
+                "flex h-11 w-11 items-center justify-center rounded-[2px] border transition-colors duration-200 md:hidden",
+                open
+                  ? "border-paper/25 text-paper hover:border-paper/60"
+                  : "border-line text-ink hover:border-ink/40",
+              )}
             >
               {open ? (
                 <X className="h-4 w-4" aria-hidden="true" />
@@ -195,48 +212,43 @@ export function SiteHeader() {
             role="dialog"
             aria-modal="true"
             aria-label="Site navigation"
-            className="fixed inset-0 z-40 bg-paper md:hidden"
+            className="fixed inset-0 z-40 overflow-y-auto bg-ink text-paper md:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
           >
-            <div className="folio-container flex min-h-dvh flex-col justify-between pb-8 pt-24">
-              <nav aria-label="Mobile" className="border-t border-line">
-                {navItems.map((item, index) => (
+            <div className="folio-container flex min-h-dvh flex-col justify-between gap-10 pb-8 pt-24">
+              <nav aria-label="Mobile" className="border-t border-paper/15">
+                {navItems.map((item) => (
                   <a
                     key={item.id}
                     href={item.href}
                     onClick={() => setOpen(false)}
-                    className="flex items-baseline justify-between border-b border-line py-5"
+                    className="flex items-center justify-between border-b border-paper/15 py-5"
                   >
-                    <span className="flex items-baseline gap-4">
-                      <span className="label text-accent">
-                        0{index + 1}
-                      </span>
-                      <span className="font-serif text-[2.75rem] leading-none tracking-[-0.02em] text-ink">
-                        {item.label}
-                      </span>
+                    <span className="font-serif text-[2.5rem] leading-none tracking-[-0.02em] text-paper">
+                      {item.label}
                     </span>
                     <ArrowUpRight
                       aria-hidden="true"
-                      className="h-4 w-4 text-muted"
+                      className="h-5 w-5 text-paper/40"
                     />
                   </a>
                 ))}
               </nav>
 
-              <div className="space-y-4 border-t border-line pt-6">
-                <p className="flex items-center gap-2 text-[11px] uppercase tracking-[0.14em] text-muted">
+              <div className="space-y-4 border-t border-paper/15 pt-6">
+                <p className="flex items-center gap-2.5 text-[13px] text-paper/60">
                   <span
                     aria-hidden="true"
-                    className="h-1.5 w-1.5 rounded-full bg-accent"
+                    className="h-1.5 w-1.5 rounded-full bg-accent-bright"
                   />
                   {site.availability}
                 </p>
                 <a
                   href={`mailto:${site.email}`}
-                  className="block text-[15px] text-ink"
+                  className="block font-serif text-[1.35rem] leading-none text-paper"
                 >
                   {site.email}
                 </a>
@@ -244,7 +256,7 @@ export function SiteHeader() {
                   href={site.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-[15px] text-ink"
+                  className="inline-flex items-center gap-2 text-sm text-paper/75"
                 >
                   <GitHubIcon className="h-4 w-4" />
                   {site.githubLabel}

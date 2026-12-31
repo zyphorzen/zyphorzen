@@ -64,16 +64,24 @@ export const featuredProjects: Project[] = [
     category: "Open source · E-commerce",
     description:
       "An omnichannel e-commerce platform in active development — a C++23 Drogon REST API backed by MySQL and Redis, paired with React and TypeScript customer and admin frontends.",
-    stack: ["C++23", "Drogon", "React", "TypeScript", "MySQL", "Redis", "Docker"],
+    stack: [
+      "C++23",
+      "Drogon",
+      "React",
+      "TypeScript",
+      "MySQL",
+      "Redis",
+      "Docker",
+    ],
     link: {
       label: "View repository",
       href: "https://github.com/zyphorzen/NexCart",
     },
   },
   {
-    id: "kinikawak",
+    id: "kinikawaka",
     index: "02",
-    name: "Kinikawak",
+    name: "Kinikawaka",
     category: "Freelance · Client work",
     description:
       "A real-world freelance project built with a client — practical experience turning requirements into working software, outside the classroom.",
@@ -146,26 +154,19 @@ export const techGroups: TechGroup[] = [
     id: "backend",
     title: "Server & data",
     caption: "APIs, services, and data models that hold up.",
-    items: ["PHP", "Laravel", "Go", "Drogon"],
+    items: ["PHP", "Laravel", "Go", "Drogon", "Express", "MySQL", "Redis"],
   },
   {
     id: "systems",
     title: "Systems & tools",
-    caption: "Where I go when the problem gets closer to the metal.",
-    items: ["C++", "Git", "Linux", "Docker"],
+    caption: "Where the problem gets closer to the metal.",
+    items: ["C++", "CMake", "SFML", "SDL3", "Git", "Linux", "Docker"],
   },
 ];
 
 /* -------------------------------------------------------------------------- */
 /*  About                                                                     */
 /* -------------------------------------------------------------------------- */
-
-export const aboutFacts = [
-  { label: "Name", value: "Muhammad Syamsu Niam" },
-  { label: "Focus", value: "Fullstack & backend engineering" },
-  { label: "Education", value: 'Informatika — UPN "Veteran" Jawa Timur' },
-  { label: "Status", value: "Open to opportunities" },
-] as const;
 
 export const pathItems = [
   {

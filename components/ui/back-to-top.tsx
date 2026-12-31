@@ -12,7 +12,7 @@ export function BackToTop() {
     <button
       type="button"
       onClick={handleClick}
-      className="group inline-flex items-center gap-2 text-sm text-paper/60 transition-colors duration-200 hover:text-paper"
+      className="group inline-flex items-center gap-2 text-[13px] text-paper/60 transition-colors duration-200 hover:text-paper"
     >
       Back to top
       <ArrowUp

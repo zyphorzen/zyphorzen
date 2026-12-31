@@ -1,18 +1,17 @@
 "use client";
 
-import { m, type Variants } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
-import { EASE_OUT, fadeUp, staggerContainer } from "@/lib/motion";
+import { EASE_OUT } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
-/** Fade + rise once the element scrolls into view. */
+/** Fade + rise once an element enters the viewport. */
 export function Reveal({
   children,
   className,
   delay = 0,
-  y = 22,
-  duration = 0.8,
-  once = true,
+  y = 16,
+  duration = 0.7,
   amount = 0.2,
 }: {
   children: ReactNode;
@@ -20,110 +19,62 @@ export function Reveal({
   delay?: number;
   y?: number;
   duration?: number;
-  once?: boolean;
   amount?: number;
 }) {
+  const reduceMotion = useReducedMotion();
+
   return (
-    <m.div
+    <motion.div
       className={className}
-      initial={{ opacity: 0, y }}
+      initial={reduceMotion ? false : { opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once, amount, margin: "0px 0px -8% 0px" }}
+      viewport={{ once: true, amount }}
       transition={{ duration, ease: EASE_OUT, delay }}
     >
       {children}
-    </m.div>
-  );
-}
-
-/** Parent that staggers its `StaggerItem` children on scroll into view. */
-export function StaggerGroup({
-  children,
-  className,
-  stagger = 0.08,
-  delay = 0,
-  once = true,
-  amount = 0.15,
-  as = "div",
-}: {
-  children: ReactNode;
-  className?: string;
-  stagger?: number;
-  delay?: number;
-  once?: boolean;
-  amount?: number;
-  as?: "div" | "ul" | "ol";
-}) {
-  const Component = as === "ul" ? m.ul : as === "ol" ? m.ol : m.div;
-
-  return (
-    <Component
-      className={className}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once, amount, margin: "0px 0px -8% 0px" }}
-      variants={staggerContainer(stagger, delay)}
-    >
-      {children}
-    </Component>
-  );
-}
-
-export function StaggerItem({
-  children,
-  className,
-  variants = fadeUp,
-  as = "div",
-}: {
-  children: ReactNode;
-  className?: string;
-  variants?: Variants;
-  as?: "div" | "li" | "article";
-}) {
-  const Component = as === "li" ? m.li : as === "article" ? m.article : m.div;
-
-  return (
-    <Component className={className} variants={variants}>
-      {children}
-    </Component>
+    </motion.div>
   );
 }
 
 /**
- * Masked line reveal — text slides up from behind an overflow-hidden edge.
- * Use inside headings for the signature editorial entrance.
+ * Masked line reveal for display headings. The outer span clips the inner
+ * line as it rises into place.
  */
 export function MaskReveal({
   children,
   className,
-  innerClassName,
   delay = 0,
-  duration = 0.9,
-  once = true,
+  duration = 0.85,
 }: {
   children: ReactNode;
   className?: string;
-  innerClassName?: string;
   delay?: number;
   duration?: number;
-  once?: boolean;
 }) {
+  const reduceMotion = useReducedMotion();
+
   return (
-    <span
+    <motion.span
       className={cn(
-        "inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-bottom",
+        "block overflow-hidden pb-[0.09em] -mb-[0.09em]",
         className,
       )}
+      initial={reduceMotion ? false : "hidden"}
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.4 }}
     >
-      <m.span
-        className={cn("inline-block will-change-transform", innerClassName)}
-        initial={{ y: "118%" }}
-        whileInView={{ y: "0%" }}
-        viewport={{ once, amount: 0.5 }}
-        transition={{ duration, ease: EASE_OUT, delay }}
+      <motion.span
+        className="block will-change-transform"
+        variants={{
+          hidden: { y: "112%" },
+          visible: {
+            y: "0%",
+            transition: { duration, ease: EASE_OUT, delay },
+          },
+        }}
       >
         {children}
-      </m.span>
-    </span>
+      </motion.span>
+    </motion.span>
   );
 }

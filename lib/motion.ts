@@ -1,34 +1,29 @@
 import type { Transition, Variants } from "motion/react";
 
-/** Signature easing curves shared across every motion component. */
+/** Shared easing curves for every animation on the site. */
 export const EASE_OUT = [0.22, 1, 0.36, 1] as const;
-export const EASE_SOFT = [0.33, 1, 0.68, 1] as const;
-
-export const springSoft: Transition = {
-  type: "spring",
-  stiffness: 170,
-  damping: 22,
-  mass: 0.6,
-};
 
 export const fadeUp: Variants = {
-  hidden: { opacity: 0, y: 22 },
+  hidden: { opacity: 0, y: 18 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.75, ease: EASE_OUT },
+    transition: { duration: 0.7, ease: EASE_OUT },
   },
 };
 
-export const fadeIn: Variants = {
-  hidden: { opacity: 0 },
+export const maskUp: Variants = {
+  hidden: { y: "112%" },
   visible: {
-    opacity: 1,
-    transition: { duration: 0.8, ease: EASE_SOFT },
+    y: "0%",
+    transition: { duration: 0.85, ease: EASE_OUT },
   },
 };
 
-export const staggerContainer = (stagger = 0.08, delayChildren = 0): Variants => ({
+export const staggerContainer = (
+  stagger = 0.08,
+  delayChildren = 0,
+): Variants => ({
   hidden: {},
   visible: {
     transition: {
@@ -38,12 +33,9 @@ export const staggerContainer = (stagger = 0.08, delayChildren = 0): Variants =>
   },
 });
 
-export const maskUp: Variants = {
-  hidden: { y: "115%" },
-  visible: {
-    y: "0%",
-    transition: { duration: 0.9, ease: EASE_OUT },
-  },
+export const springIndicator: Transition = {
+  type: "spring",
+  stiffness: 320,
+  damping: 30,
+  mass: 0.6,
 };
-
-export const VIEWPORT = { once: true, amount: 0.2 } as const;

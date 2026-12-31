@@ -1,10 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Geist, Instrument_Serif } from "next/font/google";
 import "./globals.css";
-import { Cursor } from "@/components/layout/cursor";
-import { Navbar } from "@/components/layout/navbar";
-import { PageIntro } from "@/components/layout/page-intro";
-import { ScrollProgress } from "@/components/layout/scroll-progress";
+import { Footer } from "@/components/layout/footer";
+import { SiteHeader } from "@/components/layout/site-header";
 import { MotionProvider } from "@/components/providers/motion-provider";
 
 const geist = Geist({
@@ -13,14 +11,8 @@ const geist = Geist({
   display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
-
 const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
+  variable: "--font-instrument",
   subsets: ["latin"],
   weight: "400",
   style: ["normal", "italic"],
@@ -31,7 +23,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
 const title = "Zyphorzen — Muhammad Syamsu Niam | Fullstack Developer";
 const description =
-  "Portfolio of Muhammad Syamsu Niam (Zyphorzen) — Fullstack Developer & Software Engineer building thoughtful digital experiences through clean code, modern technologies, and creative problem-solving.";
+  "Portfolio of Muhammad Syamsu Niam (Zyphorzen) — Fullstack Developer & Software Engineer building web platforms, backend systems, and games with curiosity and precision.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -84,8 +76,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#09090B",
-  colorScheme: "dark",
+  themeColor: "#f2efe7",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
 };
@@ -94,19 +86,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geist.variable} ${geistMono.variable} ${instrumentSerif.variable} bg-ink`}
+      className={`${geist.variable} ${instrumentSerif.variable} bg-paper`}
     >
-      <body className="min-h-dvh bg-ink font-sans text-fg antialiased">
+      <body className="min-h-dvh bg-paper font-sans text-ink antialiased">
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <PageIntro />
-        <div className="page-grain" aria-hidden="true" />
-        <ScrollProgress />
         <MotionProvider>
-          <Navbar />
+          <SiteHeader />
           {children}
-          <Cursor />
+          <Footer />
         </MotionProvider>
       </body>
     </html>

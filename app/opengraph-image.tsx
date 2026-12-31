@@ -15,58 +15,44 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: "64px 72px",
-          backgroundColor: "#09090B",
-          color: "#FAFAFA",
+          padding: "56px 64px",
+          backgroundColor: "#F2EFE7",
+          color: "#141412",
           fontFamily: "sans-serif",
           position: "relative",
           overflow: "hidden",
         }}
       >
-        {/* Ambient light */}
-        <div
-          style={{
-            position: "absolute",
-            top: -220,
-            right: -140,
-            width: 720,
-            height: 720,
-            borderRadius: 9999,
-            background:
-              "radial-gradient(circle, rgba(139,92,246,0.30) 0%, rgba(139,92,246,0) 68%)",
-          }}
-        />
-
-        {/* Top bar */}
+        {/* Masthead */}
         <div
           style={{
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
+            paddingBottom: 24,
+            borderBottom: "1px solid rgba(20,20,18,0.18)",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
             <div
               style={{
-                width: 44,
-                height: 44,
-                borderRadius: 13,
-                border: "1px solid rgba(255,255,255,0.14)",
-                backgroundColor: "rgba(255,255,255,0.04)",
+                width: 38,
+                height: 38,
+                backgroundColor: "#141412",
+                color: "#F2EFE7",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                fontSize: 24,
-                fontWeight: 700,
+                fontSize: 22,
+                fontWeight: 600,
               }}
             >
               Z
             </div>
             <div
               style={{
-                fontSize: 22,
-                letterSpacing: "0.24em",
-                color: "#D4D4D8",
+                fontSize: 16,
+                letterSpacing: "0.2em",
                 fontWeight: 600,
               }}
             >
@@ -75,80 +61,79 @@ export default function OpengraphImage() {
           </div>
           <div
             style={{
-              fontSize: 16,
-              letterSpacing: "0.22em",
-              color: "#71717A",
+              fontSize: 13,
+              letterSpacing: "0.16em",
+              color: "#6F6B61",
             }}
           >
             PORTFOLIO — 2026
           </div>
         </div>
 
-        {/* Headline */}
-        <div style={{ display: "flex", flexDirection: "column" }}>
+        {/* Statement */}
+        <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
           <div
             style={{
-              fontSize: 17,
-              letterSpacing: "0.26em",
-              color: "#A78BFA",
-              marginBottom: 18,
+              fontSize: 13,
+              letterSpacing: "0.18em",
+              color: "#B93A12",
             }}
           >
-            HELLO, I&apos;M
+            FULLSTACK DEVELOPER &amp; SOFTWARE ENGINEER
           </div>
           <div
             style={{
-              fontSize: 104,
-              lineHeight: 0.98,
-              fontWeight: 700,
-              letterSpacing: "-0.045em",
               display: "flex",
               flexDirection: "column",
+              fontSize: 86,
+              lineHeight: 0.96,
+              fontWeight: 600,
+              letterSpacing: "-0.04em",
             }}
           >
-            <span>Muhammad</span>
+            <span>Muhammad Syamsu</span>
             <span>
-              Syamsu Niam<span style={{ color: "#A78BFA" }}>.</span>
+              Niam<span style={{ color: "#B93A12" }}>.</span>
             </span>
           </div>
           <div
             style={{
-              marginTop: 26,
-              fontSize: 27,
-              color: "#A1A1AA",
+              fontSize: 21,
+              color: "#6F6B61",
               letterSpacing: "-0.01em",
+              maxWidth: 760,
             }}
           >
-            Fullstack Developer &amp; Software Engineer
+            Building web platforms, backend systems, and games with curiosity
+            and precision.
           </div>
         </div>
 
-        {/* Bottom bar */}
+        {/* Footer */}
         <div
           style={{
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            borderTop: "1px solid rgba(255,255,255,0.10)",
-            paddingTop: 26,
-            fontSize: 19,
-            color: "#A1A1AA",
+            paddingTop: 22,
+            borderTop: "1px solid rgba(20,20,18,0.18)",
+            fontSize: 16,
+            color: "#6F6B61",
           }}
         >
           <span>zyphorzen@gmail.com</span>
-          <span style={{ color: "#71717A" }}>github.com/zyphorzen</span>
-          <span style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <span
+          <span>github.com/zyphorzen</span>
+          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <div
               style={{
-                width: 10,
-                height: 10,
+                width: 9,
+                height: 9,
                 borderRadius: 9999,
-                backgroundColor: "#34D399",
-                display: "flex",
+                backgroundColor: "#B93A12",
               }}
             />
-            <span style={{ color: "#D4D4D8" }}>Open to opportunities</span>
-          </span>
+            <span style={{ color: "#141412" }}>Open to opportunities</span>
+          </div>
         </div>
       </div>
     ),

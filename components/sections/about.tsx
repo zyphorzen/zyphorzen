@@ -1,119 +1,113 @@
-import { MaskReveal, Reveal, StaggerGroup, StaggerItem } from "@/components/ui/reveal";
-import { Em, SectionLabel } from "@/components/ui/typography";
-import { aboutMeta, focusAreas } from "@/lib/data";
+import { MaskReveal, Reveal } from "@/components/ui/reveal";
+import { SectionLabel } from "@/components/ui/typography";
+import { aboutFacts, pathItems } from "@/lib/data";
 
 export function About() {
   return (
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="relative scroll-mt-24 border-t border-white/[0.06] py-24 sm:py-32 lg:py-40"
+      className="py-24 sm:py-28 lg:py-36"
     >
-      <div className="container-page">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
-          {/* Editorial rail */}
-          <div className="lg:col-span-4">
-            <div className="lg:sticky lg:top-28">
-              <Reveal>
-                <SectionLabel index="01">About</SectionLabel>
-              </Reveal>
-
-              <h2
-                id="about-heading"
-                className="mt-5 text-4xl font-medium leading-[1.04] tracking-[-0.04em] text-zinc-50 sm:text-5xl"
-              >
-                <span className="block">
-                  <MaskReveal>A Little</MaskReveal>
-                </span>
-                <span className="block">
-                  <MaskReveal delay={0.08}>
-                    <Em>About</Em> Me.
-                  </MaskReveal>
-                </span>
-              </h2>
-
-              <Reveal delay={0.12} className="mt-10 hidden lg:block">
-                <dl className="border-t border-white/[0.07]">
-                  {aboutMeta.map((item) => (
-                    <div
-                      key={item.label}
-                      className="flex items-baseline justify-between gap-4 border-b border-white/[0.07] py-3 text-[13px]"
-                    >
-                      <dt className="shrink-0 font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-600">
-                        {item.label}
-                      </dt>
-                      <dd className="flex items-center gap-2 text-right text-zinc-300">
-                        {"accent" in item && item.accent ? (
-                          <span
-                            aria-hidden="true"
-                            className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"
-                          />
-                        ) : null}
-                        {item.value}
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-              </Reveal>
-            </div>
-          </div>
-
-          {/* Narrative */}
-          <div className="lg:col-span-8 lg:pl-6 xl:pl-14">
+      <div className="folio-container">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-10">
+          <div className="lg:col-span-7">
             <Reveal>
-              <p className="text-pretty text-2xl font-normal leading-[1.45] tracking-[-0.02em] text-zinc-100 sm:text-[1.75rem] lg:text-[1.95rem]">
-                I&apos;m a fullstack developer who enjoys building web applications,
-                exploring backend technologies, and turning ideas into{" "}
-                <Em className="text-white">software that works.</Em>
+              <SectionLabel index="04">About</SectionLabel>
+            </Reveal>
+            <h2
+              id="about-heading"
+              className="display mt-6 text-[clamp(3.1rem,7.2vw,6.5rem)] text-ink"
+            >
+              <MaskReveal>Curious by</MaskReveal>
+              <MaskReveal delay={0.08}>
+                <span className="italic">default.</span>
+              </MaskReveal>
+            </h2>
+          </div>
+          <div className="lg:col-span-5 lg:pb-2">
+            <Reveal delay={0.12}>
+              <p className="max-w-sm font-serif text-[clamp(1.4rem,2vw,1.75rem)] leading-[1.3] tracking-[-0.01em] text-ink lg:ml-auto">
+                I&apos;m Muhammad Syamsu Niam — a fullstack developer and
+                software engineering student.
               </p>
             </Reveal>
+          </div>
+        </div>
 
-            <Reveal delay={0.08}>
-              <div className="mt-8 grid gap-5 text-[15px] leading-[1.8] text-zinc-400 sm:grid-cols-2 sm:gap-8">
+        <div className="mt-14 grid gap-12 border-t border-line pt-10 sm:mt-16 lg:grid-cols-12 lg:gap-10">
+          {/* Facts */}
+          <div className="lg:col-span-4">
+            <Reveal>
+              <p className="label text-muted">At a glance</p>
+              <dl className="mt-4">
+                {aboutFacts.map((fact) => (
+                  <div
+                    key={fact.label}
+                    className="grid grid-cols-[6.5rem_1fr] gap-4 border-b border-line py-3.5 text-sm"
+                  >
+                    <dt className="text-muted">{fact.label}</dt>
+                    <dd className="text-ink">{fact.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </Reveal>
+          </div>
+
+          {/* Narrative + path */}
+          <div className="lg:col-span-7 lg:col-start-6">
+            <Reveal>
+              <div className="max-w-2xl space-y-5 text-[16.5px] leading-[1.75] text-muted">
                 <p>
-                  My work sits where thoughtful interfaces meet reliable systems —
-                  crafting responsive frontends with Next.js and React, and building
-                  APIs and services with Go, C++, Laravel, and Drogon.
+                  I work across the stack. On the frontend I care about clear
+                  hierarchy, usable interfaces, and the details that make a
+                  product feel finished. On the backend I enjoy designing APIs,
+                  data models, and services that stay reliable as a project
+                  grows.
                 </p>
                 <p>
-                  I care about clean architecture, readable code, and the small
-                  details that make a product feel considered. Alongside my studies
-                  in Informatika at UPN &quot;Veteran&quot; Jawa Timur, I build
-                  open-source projects and take on freelance work.
+                  Outside the browser, I build games and tools in C++ to
+                  understand how software behaves closer to the metal. I learn
+                  best by building real things, then refining them until they
+                  are simple enough to maintain.
                 </p>
               </div>
             </Reveal>
 
-            {/* Focus areas */}
             <div className="mt-14">
               <Reveal>
-                <p className="font-mono text-[10px] uppercase tracking-[0.22em] text-zinc-600">
-                  What I focus on
-                </p>
+                <p className="label text-muted">Path</p>
               </Reveal>
-
-              <StaggerGroup as="ul" className="mt-3 border-t border-white/[0.07]" stagger={0.07} amount={0.08}>
-                {focusAreas.map((area, index) => (
-                  <StaggerItem
-                    as="li"
-                    key={area.title}
-                    className="group grid grid-cols-[2.2rem_1fr] gap-x-3 gap-y-1.5 border-b border-white/[0.07] py-5 sm:grid-cols-[2.8rem_11.5rem_1fr] sm:gap-x-4"
+              <ul className="mt-4">
+                {pathItems.map((item, index) => (
+                  <Reveal
+                    key={item.id}
+                    y={12}
+                    duration={0.55}
+                    delay={index * 0.05}
+                    amount={0.15}
                   >
-                    <span
-                      aria-hidden="true"
-                      className="pt-0.5 font-mono text-[11px] text-zinc-600 transition-colors duration-300 group-hover:text-accent-soft"
-                    >
-                      0{index + 1}
-                    </span>
-                    <h3 className="text-[15px] font-medium tracking-[-0.01em] text-zinc-100">
-                      {area.title}
-                    </h3>
-                    <p className="col-start-2 text-sm leading-relaxed text-zinc-500 transition-colors duration-300 group-hover:text-zinc-400 sm:col-start-3">
-                      {area.description}
-                    </p>
-                  </StaggerItem>
+                    <li className="grid gap-2 border-t border-line py-6 last:border-b sm:grid-cols-[7.5rem_1fr] sm:gap-6">
+                      <span className="label pt-1.5 text-muted">
+                        {item.label}
+                      </span>
+                      <div>
+                        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                          <h3 className="text-[17px] font-medium tracking-[-0.01em] text-ink">
+                            {item.title}
+                          </h3>
+                          <span className="font-serif text-lg italic text-muted">
+                            {item.organization}
+                          </span>
+                        </div>
+                        <p className="mt-2 max-w-xl text-[14.5px] leading-relaxed text-muted">
+                          {item.description}
+                        </p>
+                      </div>
+                    </li>
+                  </Reveal>
                 ))}
-              </StaggerGroup>
+              </ul>
             </div>
           </div>
         </div>

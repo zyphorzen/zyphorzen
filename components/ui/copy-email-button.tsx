@@ -29,12 +29,12 @@ export function CopyEmailButton({ email }: { email: string }) {
       type="button"
       onClick={handleCopy}
       aria-label={copied ? "Email address copied" : "Copy email address"}
-      className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-zinc-400 transition-all duration-300 hover:border-white/20 hover:bg-white/[0.06] hover:text-white active:scale-95"
+      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[2px] border border-paper/20 text-paper/65 transition-colors duration-200 hover:border-paper/50 hover:text-paper focus-visible:outline-accent-bright active:bg-paper/10"
     >
       {copied ? (
-        <Check className="h-4 w-4 text-emerald-400" aria-hidden="true" />
+        <Check className="h-3.5 w-3.5 text-accent-bright" aria-hidden="true" />
       ) : (
-        <Copy className="h-4 w-4" aria-hidden="true" />
+        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
       )}
       <span aria-live="polite" className="sr-only">
         {copied ? "Copied to clipboard" : ""}

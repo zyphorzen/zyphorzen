@@ -1,10 +1,8 @@
-import { Footer } from "@/components/layout/footer";
 import { About } from "@/components/sections/about";
 import { Contact } from "@/components/sections/contact";
 import { Hero } from "@/components/sections/hero";
-import { Journey } from "@/components/sections/journey";
-import { Projects } from "@/components/sections/projects";
-import { Skills } from "@/components/sections/skills";
+import { Stack } from "@/components/sections/stack";
+import { Work } from "@/components/sections/work";
 import { site } from "@/lib/data";
 
 const personJsonLd = {
@@ -44,13 +42,11 @@ export default function HomePage() {
       />
       <main id="main">
         <Hero />
+        <Work />
+        <Stack />
         <About />
-        <Projects />
-        <Skills />
-        <Journey />
         <Contact />
       </main>
-      <Footer />
     </>
   );
 }
